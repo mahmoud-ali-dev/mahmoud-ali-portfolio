@@ -1,0 +1,41 @@
+M.MAHMOUD/ADMINLOG OUT
+CONTROL PANEL /
+
+Portfolio dashboard.
+Manage the projects shown on your public portfolio and review incoming messages.
+
+View website ↗
+{% with messages = get_flashed_messages() %}{% for message in messages %}
+{{ message }}
+{% endfor %}{% endwith %}
+Add a project
+PROJECT TITLE
+My Python API
+TECHNOLOGIES (comma separated)
+Python, Flask, SQLite
+DESCRIPTION
+What does this project do?
+
+STATUS LABEL
+Personal project
+Add project +
+Projects ({{ projects|length }})
+{% if projects %} {% for project in projects %}{% endfor %}
+PROJECT	TECH	STATUS	ACTION
+{{ project["title"] }}
+{{ project["description"] }}	{{ project["tech"] }}	{{ project["status"] }}	
+Delete
+{% else %}
+No projects yet.
+
+{% endif %}
+Contact messages ({{ messages|length }})
+{% if messages %}{% for message in messages %}
+{{ message["name"] }} · {{ message["email"] }} · {{ message["created_at"] }}
+{{ message["message"] }}
+
+Delete message
+{% endfor %}{% else %}
+No messages received yet.
+
+{% endif %}
